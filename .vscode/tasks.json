@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "presentation": {
+    "reveal": "always",
+    "panel": "shared"
+  },
+  "tasks": [
+    {
+      "label": "Install dependencies (legacy-peer-deps)",
+      "type": "shell",
+      "command": "npm install --legacy-peer-deps",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "TypeScript: tsc --noEmit",
+      "type": "shell",
+      "command": "npx tsc --noEmit",
+      "problemMatcher": ["$tsc"],
+      "dependsOn": ["Install dependencies (legacy-peer-deps)"]
+    },
+    {
+      "label": "Start Expo (clear cache)",
+      "type": "shell",
+      "command": "npx expo start -c",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ADB: reverse ports (Android USB)",
+      "type": "shell",
+      "command": "adb reverse tcp:19000 tcp:19000 && adb reverse tcp:19001 tcp:19001",
+      "problemMatcher": []
+    }
+  ]
+}

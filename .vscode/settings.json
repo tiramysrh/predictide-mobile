@@ -1,7 +1,37 @@
 {
+  // === Your original auto-fix settings ===
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+
+  // === TypeScript workspace & performance settings ===
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.disableAutomaticTypeAcquisition": false,
+  "typescript.tsserver.maxTsServerMemory": 4096, // optional: give tsserver more memory
+
+  // === Exclude heavy folders from watchers / searches ===
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.expo/**": true,
+    "**/.git/**": true,
+    "**/android/**": true,
+    "**/ios/**": true,
+    "**/web/cache/**": true,
+    "**/.vscode/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.expo": true,
+    "**/.git": true,
+    "**/android": true,
+    "**/ios": true
+  },
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.expo": true
   }
 }
+

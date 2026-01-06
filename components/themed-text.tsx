@@ -1,60 +1,39 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+// components/themed-text.tsx
+import React from "react";
+import { Text, TextProps, TextStyle } from "react-native";
 
-import { useThemeColor } from '@/hooks/use-theme-color';
-
-export type ThemedTextProps = TextProps & {
-  lightColor?: string;
-  darkColor?: string;
-  type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
+type ThemedTextProps = TextProps & {
+  type?: 
+    | "title"
+    | "subtitle"
+    | "link"
+    | "defaultSemiBold"
+    | "default"
+    | string;
 };
 
-export function ThemedText({
-  style,
-  lightColor,
-  darkColor,
-  type = 'default',
-  ...rest
-}: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+const styleForType = (type?: string): TextStyle | undefined => {
+  switch (type) {
+    case "title":
+      return { fontSize: 20, fontWeight: "700" } as TextStyle;
+    case "subtitle":
+      return { fontSize: 16, fontWeight: "600" } as TextStyle;
+    case "link":
+      return { color: "#1e90ff", textDecorationLine: "underline" } as TextStyle;
+    case "defaultSemiBold":
+      return { fontWeight: "600" } as TextStyle;
+    default:
+      return undefined;
+  }
+};
 
+export const ThemedText: React.FC<ThemedTextProps> = ({ children, style, type, ...rest }) => {
+  const tStyle = styleForType(type);
   return (
-    <Text
-      style={[
-        { color },
-        type === 'default' ? styles.default : undefined,
-        type === 'title' ? styles.title : undefined,
-        type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
-        type === 'subtitle' ? styles.subtitle : undefined,
-        type === 'link' ? styles.link : undefined,
-        style,
-      ]}
-      {...rest}
-    />
+    <Text {...rest} style={[tStyle as any, style]}>
+      {children}
+    </Text>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
-  },
-  subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    lineHeight: 30,
-    fontSize: 16,
-    color: '#0a7ea4',
-  },
-});
+export default ThemedText;
